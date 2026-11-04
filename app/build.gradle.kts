@@ -18,7 +18,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.tertiaryinfotech.scannerapp"
+        applicationId = "sg.com.tertiarycourses.scanner"
         minSdk = 24
         targetSdk = 36
         versionCode = 2
