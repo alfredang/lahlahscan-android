@@ -167,6 +167,6 @@ Contributions are welcome:
 
 ---
 
-Developed by **Tertiary Infotech Academy Pte Ltd**.
+Developed by **[Tertiary Infotech Academy Pte Ltd](https://www.tertiaryinfotech.com/)** · Google Play package `sg.com.tertiarycourses.scanner` (source namespace `com.tertiaryinfotech.scannerapp`).
 
 ⭐ If you find this project useful, please consider giving it a star.
