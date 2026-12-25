@@ -12,7 +12,7 @@
 
 <p><a href="https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.scanner"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"></a></p>
 
-[Download from Google Play](https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.scanner) · [Report Bug](https://github.com/alfredang/scannerapp-android/issues) · [Request Feature](https://github.com/alfredang/scannerapp-android/issues)
+[Download from Google Play](https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.scanner) · [Report Bug](https://github.com/alfredang/lahlahscan-android/issues) · [Request Feature](https://github.com/alfredang/lahlahscan-android/issues)
 
 </div>
 
@@ -36,7 +36,7 @@ on-device image filters, recognize its text with OCR, and export a multi-page PD
 **without a network connection**. There is no backend, no analytics, and no account: every step
 runs on-device.
 
-This is the Android port of the iOS [LahLah Scan](https://github.com/alfredang/scannerapp), rebuilt natively with the same features
+This is the Android port of the iOS [LahLah Scan](https://github.com/alfredang/lahlahscan), rebuilt natively with the same features
 and design.
 
 ### Features

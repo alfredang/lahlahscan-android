@@ -18,7 +18,7 @@ No backend; everything runs on-device.
 ### Name and icon
 
 Renamed from "Tertiary Scanner" to **LahLah Scan** in 1.3 (25 Dec 2026), with the folder (`lahlahscan`;
-`scannerapp` is a symlink to it). The GitHub repo keeps its old name, `alfredang/scannerapp-android`. Keep the applicationId, the
+`scannerapp` is a symlink to it). The GitHub repo is `alfredang/lahlahscan-android`. Keep the applicationId, the
 Kotlin package and the Room database file `tertiary_scanner.db`: changing the file name would lose users' scans.
 All icon PNGs and `store-assets/icon-512.png` come from the iOS repo's `scripts/icon/make_icon.swift`: edit the
 script, not the PNGs.
