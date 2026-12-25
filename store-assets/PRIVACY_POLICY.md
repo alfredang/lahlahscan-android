@@ -1,13 +1,13 @@
-# Privacy Policy — Tertiary Scanner
+# Privacy Policy — LahLah Scan
 
 _Last updated: 14 June 2026_
 
-Tertiary Scanner ("the app") is published by Tertiary Infotech Pte Ltd ("we", "us"). This policy
+LahLah Scan ("the app") is published by Tertiary Infotech Pte Ltd ("we", "us"). This policy
 explains how the app handles your information.
 
 ## Summary
 
-**Tertiary Scanner does not collect, store, transmit, or share any personal data.** Everything
+**LahLah Scan does not collect, store, transmit, or share any personal data.** Everything
 the app does — scanning, image enhancement, text recognition (OCR), and PDF creation — runs
 entirely on your device. The app has no analytics, no advertising, and no user accounts.
 

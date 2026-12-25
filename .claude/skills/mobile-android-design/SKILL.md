@@ -135,6 +135,7 @@ the DB). Capture uses the ML Kit Document Scanner with a system Photo Picker fal
 6. **State Hoisting**: Hoist state to make components reusable and testable
 7. **Remember Properly**: Use `remember` and `rememberSaveable` appropriately
 8. **Preview Annotations**: Add `@Preview` with different configurations
+9. **Google sign-in shows the account chooser**: open the handoff in a Custom Tab (shares Chrome's Google accounts) and have the server send `prompt=select_account`; Credential Manager flows use `setFilterByAuthorizedAccounts(false)` and never auto-select. Gate: `~/.claude/skills/tia-frontend-design/scripts/check_google_account_chooser.sh <app> <backend>`.
 
 ## Common Issues
 

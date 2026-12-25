@@ -1,65 +1,22 @@
 # Google Play — Store Listing & Console Answers
 
-Prepared for **Tertiary Scanner** (`com.tertiaryinfotech.scannerapp`). Production track.
+Prepared for **LahLah Scan**, formerly Tertiary Scanner (`sg.com.tertiarycourses.scanner`). Production track.
 
 ## Store listing
 
-**App name** (≤30): `Tertiary Scanner`
-
-**Short description** (≤80):
-`Scan, enhance & OCR documents to PDF — 100% offline. Nothing leaves your device.`
-
-**Full description** (≤4000):
-```
-Tertiary Scanner turns your phone into a fast, private document scanner. Capture any
-document with automatic edge detection and perspective correction, clean it up with
-one-tap filters, recognize the text, and export a polished PDF — all completely offline.
-
-WHY TERTIARY SCANNER
-• 100% offline — no account, no ads, no tracking. Nothing ever leaves your device.
-• Fast, native, and lightweight.
-
-SCAN
-• Automatic edge detection and perspective correction.
-• Multi-page documents in a single scan.
-• Import existing photos from your gallery.
-
-ENHANCE
-• One-tap filters: Auto, White Document, Black & White, Denoise, Bright, Sharpen Text,
-  and Receipt mode.
-• Rotate pages and re-order as needed.
-
-RECOGNIZE TEXT (OCR)
-• On-device text recognition extracts the words from your scans.
-• Saved text makes every document searchable by its contents.
-
-EXPORT & SHARE
-• Export multi-page PDFs (A4, Letter, or fit-to-image) with adjustable quality.
-• Save images to Photos, save files via the system file picker, or share anywhere.
-• Copy or share recognized text.
-
-ORGANIZE
-• A searchable library — find documents by name or by the text inside them.
-• Rename, duplicate, and delete.
-
-PRIVATE BY DESIGN
-Every step — scanning, enhancement, OCR, and PDF creation — runs on your device.
-The app requests no network access and collects no personal data.
-
-Powered by Tertiary Infotech Academy Pte Ltd.
-```
+The live title, short description and full description are in `listing.json`, published by
+`scripts/play_release.py`.
 
 **App category:** Productivity
 **Tags:** document scanner, PDF, OCR, scan
-**Contact email:** angch@tertiaryinfotech.com
+**Contact email:** sales@tertiarycourses.com.sg
 **Website:** https://www.tertiaryinfotech.com
-**Privacy Policy URL:** (REQUIRED — see PRIVACY_POLICY.md; must be hosted at a public URL)
+**Privacy Policy URL:** https://www.tertiaryinfotech.com/privacy
 
 ## Graphic assets (in this folder)
-- App icon: `play_store_512.png` (512×512)
-- Feature graphic: `feature_graphic_1024x500.png` (1024×500)
-- Phone screenshots: `screenshot_1_home.png`, `screenshot_2_settings.png`
-  (will add scan / filter / library / detail screenshots from the on-device test)
+- App icon: `icon-512.png` (512×512)
+- Feature graphic: `feature-1024x500.png` (1024×500)
+- Phone screenshots: `screenshots/`
 
 ## Content rating questionnaire (IARC)
 - Category: **Utility, Productivity, Communication, or Other**

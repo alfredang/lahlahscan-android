@@ -33,7 +33,7 @@ object ExportService {
         return f
     }
 
-    /** Save images to the device gallery (Pictures/Tertiary Scanner). Returns count saved. */
+    /** Save images to the device gallery (Pictures/LahLah Scan). Returns count saved. */
     fun saveToGallery(context: Context, bitmaps: List<Bitmap>, baseName: String): Int {
         val resolver = context.contentResolver
         var saved = 0
@@ -44,7 +44,7 @@ object ExportService {
                 put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     put(MediaStore.Images.Media.RELATIVE_PATH,
-                        "${Environment.DIRECTORY_PICTURES}/Tertiary Scanner")
+                        "${Environment.DIRECTORY_PICTURES}/LahLah Scan")
                     put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
             }

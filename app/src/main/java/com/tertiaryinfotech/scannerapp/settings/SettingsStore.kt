@@ -23,10 +23,22 @@ enum class PdfPageSize(val raw: String, val displayName: String, val widthPt: Fl
     }
 }
 
+/** Light, Dark or System theme. Light unless the user picks another in Settings. */
+enum class Appearance(val raw: String, val displayName: String) {
+    LIGHT("light", "Light"),
+    DARK("dark", "Dark"),
+    SYSTEM("system", "System");
+
+    companion object {
+        fun fromRaw(raw: String?): Appearance = entries.firstOrNull { it.raw == raw } ?: LIGHT
+    }
+}
+
 data class AppSettings(
     val pdfQuality: Float = 0.85f,
     val pdfPageSize: PdfPageSize = PdfPageSize.FIT,
-    val defaultFilter: FilterType = FilterType.ORIGINAL
+    val defaultFilter: FilterType = FilterType.ORIGINAL,
+    val appearance: Appearance = Appearance.LIGHT
 )
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -37,13 +49,15 @@ class SettingsStore(private val context: Context) {
         val QUALITY = floatPreferencesKey("pdfQuality")
         val PAGE_SIZE = stringPreferencesKey("pdfPageSize")
         val DEFAULT_FILTER = stringPreferencesKey("defaultFilter")
+        val APPEARANCE = stringPreferencesKey("appearance")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { prefs ->
         AppSettings(
             pdfQuality = prefs[Keys.QUALITY] ?: 0.85f,
             pdfPageSize = PdfPageSize.fromRaw(prefs[Keys.PAGE_SIZE]),
-            defaultFilter = FilterType.fromRaw(prefs[Keys.DEFAULT_FILTER])
+            defaultFilter = FilterType.fromRaw(prefs[Keys.DEFAULT_FILTER]),
+            appearance = Appearance.fromRaw(prefs[Keys.APPEARANCE])
         )
     }
 
@@ -59,5 +73,9 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setDefaultFilter(filter: FilterType) {
         context.dataStore.edit { it[Keys.DEFAULT_FILTER] = filter.raw }
+    }
+
+    suspend fun setAppearance(appearance: Appearance) {
+        context.dataStore.edit { it[Keys.APPEARANCE] = appearance.raw }
     }
 }

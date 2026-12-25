@@ -44,6 +44,7 @@ import com.tertiaryinfotech.scannerapp.ScannerApplication
 import com.tertiaryinfotech.scannerapp.service.ExportService
 import com.tertiaryinfotech.scannerapp.service.PdfService
 import com.tertiaryinfotech.scannerapp.ui.components.SectionCard
+import com.tertiaryinfotech.scannerapp.ui.theme.emberButtonColors
 import com.tertiaryinfotech.scannerapp.vm.ScannerViewModel
 import com.tertiaryinfotech.scannerapp.vm.SettingsViewModel
 import kotlinx.coroutines.Dispatchers
@@ -143,7 +144,7 @@ fun ExportScreen(navController: NavHostController, scannerVm: ScannerViewModel) 
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Recognized text is saved with the document and is searchable in your library.",
+                        "Recognized text is saved with the document and is searchable in the Files tab.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -203,9 +204,10 @@ fun ExportScreen(navController: NavHostController, scannerVm: ScannerViewModel) 
 
             Button(
                 onClick = { scannerVm.save { navController.backToHome() } },
+                colors = emberButtonColors(),
                 modifier = Modifier.fillMaxWidth().height(52.dp)
             ) {
-                Text("Save to Library", fontWeight = FontWeight.SemiBold)
+                Text("Save in LahLah Scan", fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(12.dp))
         }

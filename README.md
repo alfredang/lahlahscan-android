@@ -1,6 +1,6 @@
 <div align="center">
 
-# Tertiary Scanner — Android
+# LahLah Scan — Android
 
 [![Platform](https://img.shields.io/badge/Platform-Android%2024%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Language](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
@@ -18,25 +18,25 @@
 
 ## Download
 
-Tertiary Scanner is available on Google Play:
+LahLah Scan is available on Google Play:
 
-[**Download Tertiary Scanner from the Google Play Store**](https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.scanner)
+[**Download LahLah Scan from the Google Play Store**](https://play.google.com/store/apps/details?id=sg.com.tertiarycourses.scanner)
 
 ## Screenshots
 
-| Scan in seconds | Features | Made for documents | Light & dark |
+| Scan in seconds | Filters | Text recognition | Light or dark |
 |:---:|:---:|:---:|:---:|
-| ![Scan](store-assets/screenshots/1_scan.png) | ![Features](store-assets/screenshots/2_features.png) | ![Settings](store-assets/screenshots/3_settings.png) | ![Dark mode](store-assets/screenshots/4_dark.png) |
+| ![Scan](store-assets/screenshots/1_scan.png) | ![Filters](store-assets/screenshots/2_filters.png) | ![Text recognition](store-assets/screenshots/3_text.png) | ![Dark mode](store-assets/screenshots/4_dark.png) |
 
 ## About
 
-Tertiary Scanner is a **native Android document scanner** built in Kotlin and Jetpack Compose.
+LahLah Scan (formerly Tertiary Scanner) is a **native Android document scanner** built in Kotlin and Jetpack Compose.
 Capture a document with automatic edge detection and perspective correction, enhance it with
 on-device image filters, recognize its text with OCR, and export a multi-page PDF or JPGs — all
 **without a network connection**. There is no backend, no analytics, and no account: every step
 runs on-device.
 
-This is the Android port of the iOS *Tertiary Scanner*, rebuilt natively with the same features
+This is the Android port of the iOS [LahLah Scan](https://github.com/alfredang/scannerapp), rebuilt natively with the same features
 and design.
 
 ### Features
@@ -48,8 +48,11 @@ and design.
 - 🔤 **OCR** — on-device text recognition (ML Kit); recognized text is saved and **searchable**.
 - 📄 **Export** — share or save a multi-page **PDF** (A4 / Letter / Fit-to-image), save **JPGs**
   to Photos, save to **Files** (Storage Access Framework), or share the recognized text.
-- 🗂️ **Library** — searchable document list (by name *or* recognized text), rename, duplicate,
+- 🧭 **Four tabs** — Scan, Files, Feedback and Settings in a bottom bar.
+- 🗂️ **Files** — searchable document list (by name *or* recognized text), rename, duplicate,
   delete.
+- 🌗 **Appearance** — LahLah ember design with light (default), dark or system theme.
+- 💬 **Feedback** — send a message to the team over WhatsApp.
 - 🔒 **Private** — no network access, no analytics, no accounts. All processing is on-device.
 
 ## Tech stack
@@ -72,7 +75,8 @@ and design.
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  UI  (Jetpack Compose · Material 3 · Navigation Compose)       │
-│  Home · Capture · Preview · Filter · Export · Library · …      │
+│  Tabs: Scan · Files · Feedback · Settings                      │
+│  Flow: Capture · Preview · Filter · Export · Detail            │
 └───────────────────────────────┬──────────────────────────────┘
                                  │ state / events
 ┌───────────────────────────────▼──────────────────────────────┐
@@ -107,7 +111,7 @@ app/src/main/java/com/tertiaryinfotech/scannerapp/
   ui/         AppNav, Capture, screens, components, theme
   ScannerApplication.kt   AppContainer (manual DI)
 store-assets/  Play Store listing assets, screenshots, icons
-docs/          Hosted privacy policy (GitHub Pages)
+scripts/       play_release.py (Google Play release: listing, images, AAB, notes)
 ```
 
 ## Getting started
@@ -148,9 +152,9 @@ Keep the keystore **outside** the repo and **backed up** — it is required to p
 
 ## Privacy
 
-Tertiary Scanner collects and shares **no data**. There is no network access; scanning,
+LahLah Scan collects and shares **no data**. There is no network access; scanning,
 enhancement, OCR, PDF generation, and storage all happen **on-device**. See the full
-[privacy policy](store-assets/PRIVACY_POLICY.md).
+[privacy policy](https://www.tertiaryinfotech.com/privacy).
 
 ## Contributing
 

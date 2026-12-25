@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.AP
 import com.tertiaryinfotech.scannerapp.ScannerApplication
 import com.tertiaryinfotech.scannerapp.model.FilterType
 import com.tertiaryinfotech.scannerapp.settings.AppSettings
+import com.tertiaryinfotech.scannerapp.settings.Appearance
 import com.tertiaryinfotech.scannerapp.settings.PdfPageSize
 import com.tertiaryinfotech.scannerapp.settings.SettingsStore
 import kotlinx.coroutines.flow.SharingStarted
@@ -24,6 +25,7 @@ class SettingsViewModel(private val store: SettingsStore) : ViewModel() {
     fun setQuality(value: Float) = viewModelScope.launch { store.setQuality(value) }
     fun setPageSize(size: PdfPageSize) = viewModelScope.launch { store.setPageSize(size) }
     fun setDefaultFilter(filter: FilterType) = viewModelScope.launch { store.setDefaultFilter(filter) }
+    fun setAppearance(value: Appearance) = viewModelScope.launch { store.setAppearance(value) }
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {

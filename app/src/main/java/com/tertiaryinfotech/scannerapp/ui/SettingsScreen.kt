@@ -10,20 +10,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,43 +34,57 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
 import com.tertiaryinfotech.scannerapp.BuildConfig
 import com.tertiaryinfotech.scannerapp.model.FilterType
+import com.tertiaryinfotech.scannerapp.settings.Appearance
 import com.tertiaryinfotech.scannerapp.settings.PdfPageSize
 import com.tertiaryinfotech.scannerapp.ui.components.SectionCard
+import com.tertiaryinfotech.scannerapp.ui.components.TabTitle
 import com.tertiaryinfotech.scannerapp.vm.SettingsViewModel
 import kotlin.math.roundToInt
 
+private const val PRIVACY_URL = "https://www.tertiaryinfotech.com/privacy"
+private const val TERMS_URL = "https://www.tertiaryinfotech.com/terms"
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(navController: NavHostController) {
+fun SettingsScreen() {
     val vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory)
+    val uriHandler = LocalUriHandler.current
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Settings") },
-                navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Filled.Close, contentDescription = "Done")
-                    }
-                }
-            )
-        }
-    ) { padding ->
+    Scaffold { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(16.dp),
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            TabTitle("Settings")
+
+            SectionCard {
+                Column {
+                    Text("Appearance", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(12.dp))
+                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                        Appearance.entries.forEachIndexed { index, option ->
+                            SegmentedButton(
+                                selected = settings.appearance == option,
+                                onClick = { vm.setAppearance(option) },
+                                shape = SegmentedButtonDefaults.itemShape(index, Appearance.entries.size)
+                            ) { Text(option.displayName) }
+                        }
+                    }
+                }
+            }
+
             SectionCard {
                 Column {
                     Text("PDF Export", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
@@ -108,7 +125,7 @@ fun SettingsScreen(navController: NavHostController) {
                 Column {
                     Text("About", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(8.dp))
-                    Text("Tertiary Scanner", style = MaterialTheme.typography.bodyMedium)
+                    Text("LahLah Scan", style = MaterialTheme.typography.bodyMedium)
                     Text(
                         "Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                         style = MaterialTheme.typography.bodySmall,
@@ -120,6 +137,11 @@ fun SettingsScreen(navController: NavHostController) {
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    Spacer(Modifier.height(8.dp))
+                    Row {
+                        TextButton(onClick = { uriHandler.openUri(PRIVACY_URL) }) { Text("Privacy Policy") }
+                        TextButton(onClick = { uriHandler.openUri(TERMS_URL) }) { Text("Terms of Use") }
+                    }
                     Spacer(Modifier.height(8.dp))
                     Text(
                         "Powered by Tertiary Infotech Academy Pte Ltd",

@@ -1,11 +1,17 @@
 ---
 name: android-launcher-icon
-description: Generate and fix the adaptive Android launcher icon for Tertiary Scanner (Kotlin/Compose document scanner). Use when the app icon looks wrong on a device — e.g. a washed-out white tile on Samsung/One UI, the blue background missing, the document glyph too small/large/cropped — or when regenerating launcher + Play Store icon art across all densities.
+description: Generate and fix the adaptive Android launcher icon for LahLah Scan (Kotlin/Compose document scanner). Use when the app icon looks wrong on a device — e.g. a washed-out white tile on Samsung/One UI, the blue background missing, the document glyph too small/large/cropped — or when regenerating launcher + Play Store icon art across all densities.
 ---
 
 # Android Launcher Icon
 
-Generate and repair the adaptive launcher icon for **Tertiary Scanner**. Covers the
+> **Since 1.3 (LahLah Scan) the icon art comes from the iOS repo:** run
+> `swift scripts/icon/make_icon.swift` in `../../iOS/lahlahscan`. Do not run `IconGen.java`; it draws the
+> old blue Tertiary Scanner icon. The foreground is now `drawable-nodpi/ic_launcher_foreground.png` on a
+> paper background. The checks below (rebuild after an icon change, verify the icon inside the built
+> artifact) still apply.
+
+Generate and repair the adaptive launcher icon for **LahLah Scan**. Covers the
 adaptive-icon foreground-sizing gotcha that makes the icon render differently across
 launchers (the bug that makes it look like a plain white tile on Samsung One UI), plus the
 end-to-end regenerate → preview → install → verify → ship-verified workflow.

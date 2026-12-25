@@ -4,16 +4,24 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-**Tertiary Scanner (Android)** — a native Android document scanner (Kotlin / Jetpack Compose /
+**LahLah Scan (Android)** — a native Android document scanner (Kotlin / Jetpack Compose /
 Material 3, MVVM, fully offline). It is the Android port of the iOS app of the same name
-(`../../iOS/scannerapp`). Scan with the ML Kit Document Scanner, enhance with on-device image
+(`../../iOS/lahlahscan`). Scan with the ML Kit Document Scanner, enhance with on-device image
 filters, OCR with ML Kit Text Recognition, export PDF/JPG to Photos, Files (SAF), or share.
 No backend; everything runs on-device.
 
-- Application ID: `com.tertiaryinfotech.scannerapp` · Play listing name: **Tertiary Scanner**
+- Application ID: `sg.com.tertiarycourses.scanner` (source namespace `com.tertiaryinfotech.scannerapp`) · Play listing name: **LahLah Scan**
 - minSdk 24 · targetSdk/compileSdk 36 · JDK 17 · Gradle 8.14.3 · AGP 8.13.0 · Kotlin 2.0.21
 
 > Keep the Android and iOS apps separate — do not share build files or mix the two projects.
+
+### Name and icon
+
+Renamed from "Tertiary Scanner" to **LahLah Scan** in 1.3 (25 Dec 2026), with the folder (`lahlahscan`;
+`scannerapp` is a symlink to it). The GitHub repo keeps its old name, `alfredang/scannerapp-android`. Keep the applicationId, the
+Kotlin package and the Room database file `tertiary_scanner.db`: changing the file name would lose users' scans.
+All icon PNGs and `store-assets/icon-512.png` come from the iOS repo's `scripts/icon/make_icon.swift`: edit the
+script, not the PNGs.
 
 ## Build & run
 
@@ -33,13 +41,14 @@ automatically.
 ```
 model/      FilterType (8 enhancement filters, stable raw values)
 data/       Room — ScanDocumentEntity, ScanPageEntity, DocumentWithPages, ScanDao, AppDatabase
-settings/   SettingsStore (DataStore Preferences): pdfQuality, pdfPageSize, defaultFilter
+settings/   SettingsStore (DataStore Preferences): pdfQuality, pdfPageSize, defaultFilter, appearance
 imaging/    ImageProcessor — ColorMatrix/convolution ports of the iOS Core Image filter graphs
 service/    BitmapIo, OcrService (ML Kit), PdfService (PdfDocument), ExportService
             (MediaStore/SAF/share), StorageService (files + Room), Working{Document,Page}
 vm/         ScannerViewModel (capture→edit→save), LibraryViewModel, SettingsViewModel
 ui/         AppNav (Navigation Compose), Capture (ML Kit + Photo Picker fallback),
-            Home/Preview/Filter/Export/Library/DocumentDetail/Settings screens, components/
+            bottom tabs Scan (Home), Files (Library), Feedback, Settings; Preview/Filter/Export/
+            DocumentDetail screens, components/, theme/ (ember palette, light/dark/system)
 ScannerApplication.kt  — AppContainer (manual DI: db, dao, storage, settings)
 ```
 
@@ -57,6 +66,8 @@ ScannerApplication.kt  — AppContainer (manual DI: db, dao, storage, settings)
 - **Filters**: the exact Core Image parameters were ported to ColorMatrix (color ops),
   per-channel LUTs (highlight/shadow, auto-levels), and a 3×3 convolution (sharpen/denoise).
   Add a filter = new `FilterType` case + a branch in `ImageProcessor.apply()`.
+- **Theme**: light is the default whatever the device uses. Ember `#E8743B` is for fills; text uses the
+  colour scheme's darker accent. No dynamic colour.
 - **Editor ViewModel is Activity-scoped** (`viewModel(viewModelStoreOwner = activity)`) so
   Preview/Filter/Export share one `ScannerViewModel` across the nav back stack.
 
@@ -70,6 +81,8 @@ ScannerApplication.kt  — AppContainer (manual DI: db, dao, storage, settings)
 - Build the upload artifact: `./gradlew :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab`.
 - Play Console first-publish steps (app creation, store listing, content rating, Data safety,
   target-audience, pricing) are web-UI; the Play Developer API can automate later track uploads.
+- Release with `python3 scripts/play_release.py --track production` (`--dry-run` first): it publishes
+  `store-assets/listing.json`, the images in `store-assets/`, the AAB and the top CHANGELOG entry.
 - Data safety: **no data collected, no data shared, all processing on-device.**
 
 ## Do not commit
